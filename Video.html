@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Assistir Aula</title>
+  <link rel="stylesheet" href="../../5Pagina/css/styleP4.css">
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo"><img src="../../Imagems/Logo.png" alt="Logo SkillzUp"></div>
+    <div class="nav-links">
+            <a href="../../1Pagina/Html/html.html">Início</a>
+            <a href="../../2Pagina/html/htmlP2.html">Sobre</a>
+            <a href="../../3Pagina/html/htmlP3.html">Assinatura</a>
+            <a href="htmlP5.html" class="active-page">Aulas</a> 
+    </div>
+  </div>
+
+  <div class="video-page">
+    <video id="videoPlayer" controls></video>
+    <h2 id="videoTitle"></h2>
+    <p id="videoDesc"></p>
+  </div>
+
+  <!-- 💬 Chat lateral -->
+  <div id="chatContainer" class="chat-container">
+    <div class="chat-header">
+      💬 Chat IA
+      <button id="minimizeBtn" onclick="toggleChat()">–</button>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input-area">
+      <input type="text" id="userInput" placeholder="Digite sua dúvida..." />
+      <button onclick="sendMessage()">Enviar</button>
+    </div>
+  </div>
+
+  <script src="../../5Pagina/java/JavaP2.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const videoPath = params.get('v');
+    const title = params.get('t');
+    const desc = params.get('d');
+
+    document.getElementById('videoPlayer').src = videoPath;
+    document.getElementById('videoTitle').textContent = title;
+    document.getElementById('videoDesc').textContent = desc;
+  </script>
+</body>
+</html>

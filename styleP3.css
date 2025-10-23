@@ -1,0 +1,233 @@
+/* ==============================================
+   GERAL
+============================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #4526a8 0%, #2e6fd1 100%);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ==============================================
+   NAVBAR
+============================================== */
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f6f3ff;
+  padding: 12px 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+  height: 40px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #3b0a6e; /* Roxo da SkillzUp */
+  font-weight: bold;
+  font-size: 1.05em;
+  padding: 10px 0;
+  position: relative;
+  transition: color 0.3s;
+}
+
+/* Efeito de sublinhado animado */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -5px;
+    left: 0;
+    background-color: #1e60d6; /* Azul da SkillzUp */
+    transition: width 0.3s ease-out;
+}
+.nav-links a:hover::after,
+.nav-links a.active-page::after { /* Sublinha a página ativa */
+    width: 100%;
+}
+.nav-links a:hover,
+.nav-links a.active-page {
+  color: #1e60d6;
+}
+/* ==============================================
+   ÁREA DE LOGIN/CADASTRO
+============================================== */
+.login-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+  padding: 50px 20px;
+}
+
+.login-container {
+  background-color: #ffffff;
+  color: #000;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 30px;
+  text-align: center;
+  transition: all 0.4s ease;
+}
+
+.avatar-wrapper {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+}
+
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #4a1db1;
+  background-color: #f6f3ff;
+  padding: 5px;
+}
+
+form {
+  display: none;
+}
+
+form.visible {
+  display: block;
+}
+
+h1 {
+  font-size: 24px;
+  color: #4a1db1;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: #4a1db1;
+  box-shadow: 0 0 4px rgba(74, 29, 177, 0.5);
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.remember input {
+  margin-right: 6px;
+}
+
+.btn-login {
+  width: 100%;
+  background-color: #4a1db1;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-login:hover {
+  background-color: #351788;
+}
+
+.signup-text {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #333;
+}
+
+.signup-text a {
+  color: #4a1db1;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+/* ==============================================
+   RODAPÉ
+============================================== */
+.footer {
+  background-color: #2e6fd1;
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  border-top: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer img {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s;
+}
+
+.footer img:hover {
+  transform: scale(1.2);
+}
+
+/* ==============================================
+   RESPONSIVIDADE
+============================================== */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 30px 20px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  input {
+    font-size: 13px;
+  }
+}

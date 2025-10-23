@@ -1,0 +1,490 @@
+/*
+ * =======================================
+ * CORES E ESTILOS GLOBAIS (MANTIDOS DO SEU CSS BASE)
+ * =======================================
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --color-primary: #3b0a6e; /* Roxo Escuro */
+    --color-secondary: #1e60d6; /* Azul Vibrante */
+    --color-hover-dark: #2a0851;
+    --color-shadow-light: rgba(0, 0, 0, 0.1);
+
+    /* Novas variáveis para o conteúdo central */
+    --cor-card-fundo: #ffffff; /* Fundo de cards/opções */
+    --cor-texto-escuro: #333; /* Texto para fundo claro */
+    --cor-sucesso: #28a745;
+    --cor-erro: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 🌌 Fundo animado (MANTIDO) */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    color: var(--cor-texto-escuro); 
+    background: linear-gradient(-45deg, var(--color-primary), var(--color-secondary), #4b2db1, var(--color-secondary));
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+    scroll-behavior: smooth;
+}
+
+/* 🎞️ Animação de fundo (MANTIDO) */
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+/*
+ * =======================================
+ * Navbar (Header e Nav) - MANTIDO
+ * =======================================
+*/
+
+.navbar {
+    background-color: white;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 80px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999; 
+    box-shadow: 0 2px 8px var(--color-shadow-light);
+}
+
+/* Compensação do topo (MANTIDO) */
+body::before {
+    content: "";
+    display: block;
+    height: 80px;
+}
+
+/* Logo (MANTIDO) */
+.logo img {
+    max-height: 70px;
+    width: auto;
+}
+
+/* Links da navbar (MANTIDO) */
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    padding-bottom: 5px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--color-secondary);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0;
+    background-color: var(--color-secondary);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active-page::after {
+    width: 100%;
+    background-color: var(--color-primary);
+}
+
+/* Botão de login (MANTIDO) */
+.login-btn {
+    background-color: var(--color-secondary);
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(30, 96, 214, 0.4);
+}
+
+.login-btn:hover {
+    background-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(59, 10, 110, 0.5);
+}
+
+
+/*
+ * =======================================
+ * SEÇÃO DE PAGAMENTO (CONTEÚDO CENTRAL)
+ * =======================================
+*/
+
+.pagamento {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+    /* Fundo branco semi-transparente para destaque sobre o fundo animado */
+    background-color: rgba(255, 255, 255, 0.95); 
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    color: var(--cor-texto-escuro);
+    min-height: calc(100vh - 80px - 70px - 80px); /* Garante que preencha o espaço */
+}
+
+.pagamento h1 {
+    font-size: 2.5em;
+    color: var(--color-primary);
+    margin-bottom: 5px;
+}
+
+.pagamento > p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    color: #555;
+    font-weight: 500;
+}
+
+#timer {
+    font-weight: 700;
+    color: var(--cor-erro);
+}
+
+/* 🧩 Planos Container */
+.planos-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.plano-card {
+    background-color: var(--cor-card-fundo);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    cursor: pointer;
+    transition: transform 0.3s, border 0.3s, box-shadow 0.3s;
+    border: 3px solid transparent;
+    text-align: left;
+}
+
+.plano-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.plano-card.ativo {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 20px rgba(59, 10, 110, 0.4);
+}
+
+.plano-card h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: var(--color-primary);
+}
+
+.plano-card .preco {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin-bottom: 15px;
+}
+
+.plano-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.plano-card ul li {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    color: #555;
+}
+
+/* Aviso Gratuito */
+.aviso-gratuito {
+    background-color: #e6ffed;
+    color: var(--cor-texto-escuro); /* Mudei para texto escuro para o botão se destacar */
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: 500;
+    border: 1px solid var(--cor-sucesso);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1em;
+}
+
+/* NOVO: Botão Ir para Aulas */
+.btn-ir-aulas {
+    padding: 12px 30px;
+    background-color: var(--cor-sucesso);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1em;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    display: inline-block; /* Garante que fique ao lado da mensagem ou abaixo */
+    margin-top: 15px;
+}
+
+.btn-ir-aulas:hover {
+    background-color: #1a6f2e;
+    transform: translateY(-2px);
+}
+
+/* 💰 Opções de Pagamento */
+.pagamento-opcoes {
+    margin-top: 40px;
+    background-color: #f7f7f7;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.pagamento-opcoes h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+}
+
+.opcoes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.opcoes button {
+    padding: 12px 25px;
+    background-color: var(--color-secondary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.opcoes button:hover {
+    background-color: var(--color-primary);
+}
+
+.metodo {
+    text-align: center;
+    padding: 20px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+}
+
+/* PIX */
+#pix .qrcode {
+    max-width: 200px;
+    height: auto;
+    margin: 20px 0;
+    border: 5px solid white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* CRÉDITO / DÉBITO */
+.cartao {
+    max-width: 500px;
+    margin: 0 auto 20px;
+    text-align: left;
+}
+
+.cartao .linha {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.input-container {
+    position: relative;
+    flex-grow: 1;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 15px 10px 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    background-color: white;
+    color: var(--cor-texto-escuro);
+}
+
+.input-container label {
+    position: absolute;
+    top: 15px;
+    left: 10px;
+    color: #6c757d;
+    font-size: 0.9em;
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+/* Efeito de placeholder flutuante */
+.input-container input:not(:placeholder-shown) + label,
+.input-container input:focus + label {
+    top: 5px;
+    font-size: 0.7em;
+    color: var(--color-secondary);
+}
+
+.erro {
+    color: var(--cor-erro);
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: none;
+}
+
+.btn-finalizar {
+    padding: 15px 30px;
+    background-color: var(--cor-sucesso);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn-finalizar:hover {
+    background-color: #1a6f2e;
+}
+
+
+/*
+ * =======================================
+ * Rodapé (Footer) - MANTIDO
+ * =======================================
+*/
+
+.footer {
+    background-color: white;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    height: 70px;
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    box-shadow: 0 -2px 8px var(--color-shadow-light);
+    border-top: 1px solid #ddd;
+    z-index: 9999;
+}
+
+/* Espaço do conteúdo acima do footer (MANTIDO) */
+body::after {
+    content: "";
+    display: block;
+    height: 70px;
+}
+
+.footer a {
+    text-decoration: none;
+    outline: none;
+}
+
+.footer img {
+    width: 35px;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.footer img:hover {
+    transform: scale(1.2);
+}
+
+/*
+ * =======================================
+ * Responsividade (MANTIDO)
+ * =======================================
+*/
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+        gap: 20px;
+    }
+
+    .planos-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .plano-card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .pagamento-opcoes .opcoes {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .pagamento-opcoes .opcoes button {
+        width: 100%;
+    }
+
+    .cartao .linha {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .footer {
+        flex-direction: row; /* Mantendo em linha no mobile é mais comum para ícones */
+        gap: 25px;
+        height: 70px;
+        padding: 10px;
+    }
+}

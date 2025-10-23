@@ -1,0 +1,332 @@
+/*
+  =======================================
+  Estilos Globais e Animação de Fundo
+  =======================================
+*/
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh; /* Garante que o fundo cubra toda a tela */
+  font-family: 'Arial', sans-serif;
+  color: white; /* Cor do texto padrão da página */
+  /* Fundo animado - Cores da SkillzUp (Roxo e Azul) */
+  background: linear-gradient(-45deg, #3b0a6e, #1e60d6, #4b2db1, #1e60d6);
+  background-size: 400% 400%;
+  animation: gradientAnimation 15s ease infinite;
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/*
+  =======================================
+  Navbar (Barra de Navegação)
+  =======================================
+*/
+
+.navbar {
+  background-color: white;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 80px;
+  position: sticky; /* Fixa no topo */
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+  max-height: 70px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #3b0a6e; /* Roxo da SkillzUp */
+  font-weight: bold;
+  font-size: 1.05em;
+  padding: 10px 0;
+  position: relative;
+  transition: color 0.3s;
+}
+
+/* Efeito de sublinhado animado */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -5px;
+    left: 0;
+    background-color: #1e60d6; /* Azul da SkillzUp */
+    transition: width 0.3s ease-out;
+}
+.nav-links a:hover::after,
+.nav-links a.active-page::after { /* Sublinha a página ativa */
+    width: 100%;
+}
+.nav-links a:hover,
+.nav-links a.active-page {
+  color: #1e60d6;
+}
+
+/* Botão Entrar/Cadastrar */
+.login-btn {
+  background-color: #1e60d6; /* Azul vibrante */
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(30, 96, 214, 0.4);
+}
+.login-btn:hover {
+  background-color: #3b0a6e; /* Roxo no hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(59, 10, 110, 0.5);
+}
+
+/*
+  =======================================
+  Barra de Pesquisa
+  =======================================
+*/
+
+.search-container {
+  margin: 40px auto;
+  text-align: center;
+  padding: 0 20px;
+}
+.search-container input {
+  width: 100%;
+  max-width: 700px; 
+  padding: 15px 25px;
+  border-radius: 30px;
+  border: 2px solid #ccc;
+  outline: none;
+  font-size: 17px;
+  background-color: white;
+  color: #333;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.search-container input:focus {
+    border-color: #1e60d6;
+    box-shadow: 0 0 10px rgba(30, 96, 214, 0.5);
+}
+
+/*
+  =======================================
+  Lista de Vídeos (Cards)
+  =======================================
+*/
+
+.videos-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px 40px;
+  max-width: 1400px;
+  margin: 0 auto 50px auto;
+}
+
+.video-card {
+  background: white;
+  color: black;
+  width: 100%;
+  max-width: 350px;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+.video-card:hover {
+  transform: translateY(-8px); /* Efeito de elevação */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.video-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block; /* Remove o espaço extra abaixo da imagem */
+}
+
+.video-info {
+  padding: 15px 20px;
+  text-align: left;
+}
+
+.video-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.3em;
+  color: #3b0a6e; /* Roxo para o título */
+}
+
+.video-info p {
+  margin: 0;
+  font-size: 0.9em;
+  color: #666; /* Cinza para a descrição */
+}
+
+/*
+  =======================================
+  Chat Lateral (Chat IA)
+  =======================================
+*/
+
+.chat-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 320px;
+  height: 420px;
+  background: white;
+  color: black;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.chat-container.minimized {
+  height: 40px; /* Altura minimizada */
+}
+
+.chat-header {
+  background: #3b0a6e;
+  color: white;
+  padding: 10px 15px;
+  font-weight: bold;
+  font-size: 1.1em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.chat-header button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 14px;
+  background-color: #f9f9f9;
+}
+
+.chat-input-area {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input-area input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.chat-input-area button {
+  background: #1e60d6;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.chat-input-area button:hover {
+  background: #15459e;
+}
+
+/* Estilos de mensagens (se o JS as injetar) */
+.user-msg {
+    text-align: right;
+    color: #3b0a6e; 
+    background-color: #e6e6fa; 
+    padding: 8px;
+    border-radius: 10px 10px 0 10px;
+    margin: 5px 0 5px auto; 
+    max-width: 80%;
+}
+.bot-msg {
+    text-align: left;
+    color: #333;
+    background-color: #f0f0f0; 
+    padding: 8px;
+    border-radius: 10px 10px 10px 0;
+    margin: 5px auto 5px 0; 
+    max-width: 80%;
+}
+
+
+/*
+  =======================================
+  Responsividade
+  =======================================
+*/
+
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 0 20px;
+    }
+    .nav-links {
+        gap: 20px;
+    }
+    .video-card {
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        height: 60px;
+    }
+    .logo img {
+        max-height: 50px;
+    }
+    .nav-links {
+        /* Esconda os links e use um menu sanduíche (hamburger) em mobile, se for o caso. */
+        display: none; 
+    }
+    .login-btn {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+    .videos-list {
+        padding: 20px;
+    }
+    .video-card {
+        max-width: 100%; /* Ocupa a largura total em mobile */
+    }
+}

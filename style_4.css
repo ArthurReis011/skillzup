@@ -1,0 +1,242 @@
+/*
+  =======================================
+  Estilos Globais e Animação de Fundo
+  =======================================
+*/
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Arial', sans-serif;
+  color: white; /* Cor do texto padrão da página */
+  /* Fundo animado - Cores da SkillzUp */
+  background: linear-gradient(-45deg, #3b0a6e, #1e60d6, #4b2db1, #1e60d6);
+  background-size: 400% 400%;
+  animation: gradientAnimation 15s ease infinite;
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/*
+  =======================================
+  Navbar (Barra de Navegação)
+  =======================================
+*/
+
+.navbar {
+  background-color: white;
+  color: #333; /* Cor do texto dentro da navbar */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 80px;
+  position: sticky; /* Fica fixo no topo ao rolar */
+  top: 0;
+  z-index: 1000; /* Garante que fique acima de outros elementos */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+  max-height: 70px; /* Reduzi um pouco para 70px para melhor visualização */
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #3b0a6e; /* Cor principal dos links */
+  font-weight: bold;
+  transition: color 0.3s;
+  padding: 10px 0;
+}
+
+.nav-links a:hover {
+  color: #1e60d6; /* Cor no hover */
+}
+
+/*
+  =======================================
+  Página de Vídeo (Conteúdo Principal)
+  =======================================
+*/
+
+.video-page {
+  /* Alinha ao centro o título e a descrição. O vídeo é ajustado por conta própria. */
+  text-align: center;
+  padding: 30px 20px;
+  /* Margem para não colidir com o chat lateral */
+  margin-right: 360px; 
+}
+
+#videoPlayer {
+  width: 100%; /* Ocupa 100% da área disponível na .video-page */
+  max-width: 900px; /* Define um tamanho máximo para o player */
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+#videoTitle {
+  margin-top: 20px;
+  font-size: 2em;
+  color: #f0f0f0; /* Cor para destaque do título */
+}
+
+#videoDesc {
+  font-size: 1.1em;
+  max-width: 900px;
+  margin: 10px auto 0;
+  color: #ccc; /* Cor um pouco mais clara para a descrição */
+}
+
+/*
+  =======================================
+  Chat Lateral (Chat IA)
+  =======================================
+*/
+
+.chat-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 320px;
+  height: 420px;
+  background: white;
+  color: black;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 999; /* Fica abaixo da navbar, mas acima do conteúdo */
+}
+
+.chat-container.minimized {
+  height: 40px; /* Altura minimizada */
+}
+
+.chat-header {
+  background: #3b0a6e;
+  color: white;
+  padding: 10px 15px;
+  font-weight: bold;
+  font-size: 1.1em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer; /* Indica que é clicável para minimizar/maximizar */
+}
+
+.chat-header button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 14px;
+  background-color: #f9f9f9;
+}
+
+.chat-input-area {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input-area input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.chat-input-area button {
+  background: #1e60d6; /* Usei o azul para o botão */
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.chat-input-area button:hover {
+  background: #15459e;
+}
+
+/* Estilos para mensagens (para quando o JavaScript injetar) */
+.user-msg {
+    text-align: right;
+    color: #3b0a6e; /* Roxo principal */
+    background-color: #e6e6fa; /* Fundo claro para a mensagem do usuário */
+    padding: 8px;
+    border-radius: 10px 10px 0 10px;
+    margin: 5px 0 5px auto; /* Margem e alinhamento à direita */
+    max-width: 80%;
+}
+.bot-msg {
+    text-align: left;
+    color: #333;
+    background-color: #f0f0f0; /* Fundo claro para a mensagem do bot */
+    padding: 8px;
+    border-radius: 10px 10px 10px 0;
+    margin: 5px auto 5px 0; /* Margem e alinhamento à esquerda */
+    max-width: 80%;
+}
+
+/*
+  =======================================
+  Responsividade (Opcional, mas recomendado)
+  =======================================
+*/
+
+@media (max-width: 1200px) {
+    /* Em telas menores, o vídeo pode ocupar mais espaço, 
+       e o chat pode ser reposicionado */
+    .video-page {
+        margin-right: 20px; /* Reduz a margem, se necessário */
+    }
+}
+
+@media (max-width: 768px) {
+    /* Em telas de celular, o chat deve ocupar a largura total e ficar fixo abaixo */
+    .chat-container {
+        width: 100%;
+        right: 0;
+        bottom: 0;
+        height: 300px; /* Reduz a altura total para não cobrir tudo */
+        border-radius: 10px 10px 0 0;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .chat-container.minimized {
+        height: 40px;
+    }
+
+    .video-page {
+        margin-right: 0; /* Remove a margem para o chat */
+        padding-bottom: 320px; /* Adiciona padding na parte inferior para o chat não cobrir o conteúdo */
+    }
+
+    .nav-links {
+        gap: 15px; /* Reduz o espaçamento dos links */
+    }
+}

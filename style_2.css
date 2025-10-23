@@ -1,0 +1,270 @@
+/*
+  =======================================
+  Variáveis de Cor e Estilos Globais
+  =======================================
+*/
+
+:root {
+    --color-primary: #3b0a6e;
+    --color-secondary: #1e60d6;
+    --color-hover-dark: #2a0851;
+    --color-shadow-light: rgba(0, 0, 0, 0.1);
+}
+
+/* 🌌 Fundo animado */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  background: linear-gradient(-45deg, var(--color-primary), var(--color-secondary), #4b2db1, var(--color-secondary));
+  background-size: 400% 400%;
+  animation: gradientAnimation 15s ease infinite;
+  scroll-behavior: smooth;
+}
+
+/* 🎞️ Animação de fundo */
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/*
+  =======================================
+  Navbar (Header e Nav)
+  =======================================
+*/
+
+.navbar {
+  background-color: white;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 80px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999; 
+  box-shadow: 0 2px 8px var(--color-shadow-light);
+}
+
+/* Compensação do topo */
+body::before {
+  content: "";
+  display: block;
+  height: 80px;
+}
+
+/* Logo */
+.logo img {
+  max-height: 70px;
+  width: auto;
+}
+
+/* Links da navbar */
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  padding-bottom: 5px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--color-secondary);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0;
+    background-color: var(--color-secondary);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active-page::after {
+    width: 100%;
+    background-color: var(--color-primary);
+}
+
+/* Botão de login */
+.login-btn {
+  background-color: var(--color-secondary);
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(30, 96, 214, 0.4);
+}
+
+.login-btn:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(59, 10, 110, 0.5);
+}
+
+/*
+  =======================================
+  Estrutura de Conteúdo
+  =======================================
+*/
+
+section {
+  padding: 80px 5%;
+  color: white;
+}
+
+section:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sobre-container,
+.skillzup-container,
+.quem-container,
+.inspira-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 40px;
+}
+
+.skillzup-container,
+.inspira-container {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+/* Texto */
+.sobre-texto,
+.skillzup-texto,
+.quem-texto,
+.inspira-texto {
+  max-width: 550px;
+}
+
+/* Títulos */
+.sobre-texto h2,
+.skillzup-texto h2,
+.quem-texto h2,
+.inspira-texto h2 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: white; 
+  border-bottom: 3px solid var(--color-primary);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* 🔧 Texto ajustado: espaçamento mais compacto */
+.sobre-texto p,
+.skillzup-texto p,
+.quem-texto p,
+.inspira-texto p {
+  font-size: 1.1rem;
+  line-height: 1.25; /* espaçamento reduzido */
+  margin: 4px 0; /* sem espaço extra */
+  color: #f0f0f0;
+}
+
+/*
+  =======================================
+  Rodapé (Footer) — Fixo no fim da tela
+  =======================================
+*/
+
+.footer {
+  background-color: white;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  height: 70px;
+  width: 100%;
+  position: fixed; /* 🔴 fixa no final da tela */
+  bottom: 0;
+  left: 0;
+  box-shadow: 0 -2px 8px var(--color-shadow-light);
+  border-top: 1px solid #ddd;
+  z-index: 9999;
+}
+
+/* Remove qualquer espaço extra */
+html, body {
+  overflow-x: hidden;
+}
+
+/* Espaço do conteúdo acima do footer */
+body::after {
+  content: "";
+  display: block;
+  height: 70px;
+}
+
+.footer a {
+  text-decoration: none;
+  outline: none;
+}
+
+.footer img {
+  width: 35px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.footer img:hover {
+  transform: scale(1.2);
+}
+
+/*
+  =======================================
+  Responsividade
+  =======================================
+*/
+
+@media (max-width: 768px) {
+  .navbar {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 15px 20px;
+  }
+
+  .nav-links {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+      margin-top: 10px;
+  }
+
+  .footer {
+      flex-direction: column;
+      gap: 10px;
+      height: auto;
+      padding: 15px;
+      position: fixed;
+  }
+}
